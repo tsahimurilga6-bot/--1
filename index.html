@@ -179,7 +179,7 @@ h3.one{font-size:9.4cqw;text-shadow:0 0 8px #fff,0 0 8px #fff}
 </section>
 <section>
  <h2 class="gold">Хариу илгээх</h2>
- <form id="rsvp" action="https://formspree.io/f/mqpqpwlg" method="POST" target="_blank">
+ <form id="rsvp" action="https://formspree.io/f/mqpqpwlg" method="POST">
   <input type="hidden" name="_subject" value="Сэвлэг үргээх ёслол: хариу">
   <input type="text" name="name" placeholder="Таны нэр" required autocomplete="name">
   <div class="opts"><label><input type="radio" name="attend" value="Оролцоно" required><span>Оролцоно</span></label><label><input type="radio" name="attend" value="Уучлаарай, амжихгүй"><span>Уучлаарай, амжихгүй</span></label></div>
@@ -197,7 +197,7 @@ h3.one{font-size:9.4cqw;text-shadow:0 0 8px #fff,0 0 8px #fff}
 </div>
 <nav id="dots"></nav>
 <button id="snd" aria-label="Дуу асаах, унтраах">🔇</button>
-<audio id="song" preload="auto" src="duu.mp3.mp3"></audio>
+<audio id="song" loop preload="auto" src="duu27.mp3"></audio>
 <div id="gate">
  <div id="wall"></div>
  <h3 class="one">Сэвлэг үргээх ёслол</h3>
@@ -209,10 +209,8 @@ h3.one{font-size:9.4cqw;text-shadow:0 0 8px #fff,0 0 8px #fff}
 <script>
 const $=id=>document.getElementById(id),pages=$('pages'),S=[...pages.children];
 const open=()=>{$('gate').classList.add('open');document.querySelector('main').classList.add('go');pages.inert=false;play()};
-const song=$('song'),snd=$('snd'),START=27;
-song.addEventListener('loadedmetadata',()=>{song.currentTime=START});
-function play(){if(song.readyState>0&&song.currentTime<START)song.currentTime=START;song.play().catch(()=>{})}
-song.addEventListener('ended',()=>{song.currentTime=START;song.play()});
+const song=$('song'),snd=$('snd');
+function play(){song.play().catch(()=>{})}
 song.onplay=()=>snd.textContent='🔊';song.onpause=()=>snd.textContent='🔇';
 snd.onclick=()=>song.paused?play():song.pause();
 let y0=null;const h=$('handle');
@@ -247,6 +245,11 @@ const p=(d,f)=>`<path d="${d}" fill="${f}"/>`,l=(d,c,w)=>`<path d="${d}" stroke=
 ['#9a9590',66,80,-17,c=>p('M44 34L30 20L13 31L17 39L30 36L40 54Z',c)+l('M29 22Q34 4 48 8','#4b3a2a',4)+p('M17 37l3 15l6-15z','#e9e4da')+l('M95 34L104 22',c,5)]
 ].forEach(([c,w,b,d,x],i)=>{const e=document.createElement('span');e.style.cssText=`bottom:${b}px;animation-delay:${d}s;width:${w}px;animation-duration:${20+i%2*3}s`;
 e.innerHTML=`<svg viewBox="0 0 120 90" width="100%">${leg(52,48,c,-.45)+leg(88,46,c,0)+(i===3?'':oval(66,42,32,17,c))+x(c)+leg(42,48,c,0)+leg(78,48,c,-.45)}</svg>`;$('zoo').append(e)});
+const rf=$('rsvp');
+rf.addEventListener('submit',async e=>{e.preventDefault();const b=rf.querySelector('.send');b.disabled=true;b.textContent='Илгээж байна...';
+try{const r=await fetch(rf.action,{method:'POST',body:new FormData(rf),headers:{Accept:'application/json'}});if(!r.ok)throw 0;
+rf.innerHTML='<p class="gold lab" style="font-size:2.8rem">Баярлалаа!</p><p style="color:#d6337c;font-weight:700;font-size:1.5rem">Таны хариуг хүлээн авлаа. Ёслол дээр уулзацгаая.</p>'}
+catch(_){b.disabled=false;b.textContent='Дахин илгээх';alert('Илгээж чадсангүй. Дахин оролдоно уу.')}});
 </script>
 </body>
 </html>
